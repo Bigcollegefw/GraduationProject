@@ -28,7 +28,15 @@ public class Speedometer : MonoBehaviour
 		needleValue = Mathf.SmoothDamp(needleValue, player.TargetSpeedT, ref smoothV, smoothTime);
 		needle.eulerAngles = new Vector3(0, 0, Mathf.Lerp(90, -90, needleValue));
 
-		if (player.BoostRemainingT > 0)
+		// 无限加速模式：始终显示满格
+		if (player.infiniteBoost)
+		{
+			boostIndicatorTransform.gameObject.SetActive(true);
+			Color targetCol = player.IsBoosting ? boostActiveCol : boostInactiveCol;
+			boostIndicator.color = Color.Lerp(boostIndicator.color, targetCol, Time.deltaTime * 3);
+			boostIndicatorTransform.eulerAngles = Vector3.forward * -180; // 满格
+		}
+		else if (player.BoostRemainingT > 0)
 		{
 			boostIndicatorTransform.gameObject.SetActive(true);
 			Color targetCol = player.BoosterIsCharging ? boostChargingCol : (player.IsBoosting ? boostActiveCol : boostInactiveCol);

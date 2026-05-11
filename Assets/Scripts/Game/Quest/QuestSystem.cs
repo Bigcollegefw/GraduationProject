@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using GeoGame.Localization;
 
 namespace GeoGame.Quest
 {
@@ -216,11 +217,11 @@ namespace GeoGame.Quest
 					StartCoroutine(HandleDelivery(package, activeDeliverQuestIndex));
 				}
 				else
-				{
-					string message = "You don't have any packages to deliver!";
+				{ 
+					string message = "你没有任何可以送达的包裹！";
 					//message = $"The package will land in Denmark instead of France, but it was still pretty close. Only 3000 kilometers off target.\nSome more text";
 					messageUI.ShowMessage(message, 1);
-					Debug.Log("You don't have any packages to deliver!");
+					Debug.Log("你没有任何可以送达的包裹！");
 				}
 			}
 		}
@@ -299,8 +300,22 @@ namespace GeoGame.Quest
 			quest.hasPickedUp = true;
 			questUI.SetTarget(questIndex, quest.deliverLocation, isPickup: false, animate: true);
 
-			string countryName = quest.deliverLocation.GetCountryDisplayName();
-			string message = $"You collected a package! It's marked for delivery to {quest.deliverLocation.city.name}, {countryName}";
+			// 获取本地化的城市和国家名称
+			string cityName = CityNameLocalizer.GetLocalizedCityName(quest.deliverLocation.city);
+			string countryName = LocalizationManager.Localize($"countryCode3.{quest.deliverLocation.country.alpha3Code}");
+			
+			// 如果国家名称本地化失败，使用默认名称
+			if (countryName.StartsWith("Missing entry:"))
+			{
+				countryName = quest.deliverLocation.GetCountryDisplayName();
+			}
+
+			if (cityName.StartsWith("Missing entry:"))
+			{
+				cityName = quest.deliverLocation.GetCityDisplayName();
+			}
+
+			string message = $"你收到了一个包裹  该包裹已标记  将由我们送达到 {cityName}, {countryName}";
 			messageUI.ShowMessage(message, pickupMessageDuration);
 			Debug.Log(message);
 			//questUI.SetTarget(questIndex, quest.deliverCountry, quest.deliverCity, isPickup: false);
@@ -330,13 +345,26 @@ namespace GeoGame.Quest
 		string CreateResultMessage(DeliveryResult result)
 		{
 			string dstString = DistanceString(result.distanceKM);
-			string cityName = result.targetCity.name;
-			string targetCountryName = result.targetCountry.GetPreferredDisplayName(15);
-			string landedInCountryName = "ocean";
+			// 获取本地化的城市和国家名称
+			string cityName = CityNameLocalizer.GetLocalizedCityName(result.targetCity);
+			string targetCountryName = LocalizationManager.Localize($"countryCode3.{result.targetCountry.alpha3Code}");
+			string landedInCountryName = "海洋";
 			if (result.countryPackageLandedIn != null)
 			{
-				landedInCountryName = result.countryPackageLandedIn.GetPreferredDisplayName(15);
+				landedInCountryName = LocalizationManager.Localize($"countryCode3.{result.countryPackageLandedIn.alpha3Code}");
+				// 如果国家名称本地化失败，使用默认名称
+				if (landedInCountryName.StartsWith("Missing entry:"))
+				{
+					landedInCountryName = result.countryPackageLandedIn.GetPreferredDisplayName(15);
+				}
 			}
+			
+			// 如果目标国家名称本地化失败，使用默认名称
+			if (targetCountryName.StartsWith("Missing entry:"))
+			{
+				targetCountryName = result.targetCountry.GetPreferredDisplayName(15);
+			}
+			
 			// Create result message
 
 			// Perfect delivery
@@ -346,71 +374,67 @@ namespace GeoGame.Quest
 				{
 					if (result.landedInOcean)
 					{
-						return $"Perfect delivery! The package will land just {dstString} from the city centre (although in the water, unfortunately).";
+						return $"完美送达！包裹将降落在距离市中心仅{dstString}的位置（不过很遗憾，是在水中）。";
 					}
 					else if (!result.landedInCorrectCountry)
 					{
-						return $"Perfect delivery! The package will land just {dstString} from the city centre (but will have to be brought across from {landedInCountryName} to {targetCountryName}).";
+						return $"完美送达！包裹将降落在距离市中心仅{dstString}的位置（但需要从{landedInCountryName}运送到{targetCountryName}）。";
 					}
 				}
 
-				return $"Perfect delivery! The package will land just {dstString} from the city centre.";
+				return $"完美送达！包裹将降落在距离市中心仅{dstString}的位置。";
 			}
 			// Good delivery
 			else if (result.distanceKM <= goodRadius)
 			{
 				if (result.landedInCorrectCountry)
 				{
-					return $"Good enough! The package will land {dstString} from the city.";
+					return $"足够好！包裹将降落在距离城市{dstString}的位置。";
 				}
 				else if (result.landedInOcean)
 				{
-					return $"Good enough! The package will land {dstString} from the city, but will have to be fished out of the water.";
+					return $"足够好！包裹将降落在距离城市{dstString}的位置，但需要从水中捞起。";
 				}
 				else
 				{
-					return $"Good enough! The package will land {dstString} from the city (but will have to be transported from {landedInCountryName} to {targetCountryName}).";
+					return $"足够好！包裹将降落在距离城市{dstString}的位置（但需要从{landedInCountryName}运送到{targetCountryName}）。";
 				}
 			}
 			else if (result.distanceKM <= okRadius)
 			{
 				if (result.landedInCorrectCountry)
 				{
-					return $"An okay attempt. The package will land {dstString} from the city.";
+					return $"还可以！包裹将降落在距离城市{dstString}的位置。";
 				}
 				else if (result.landedInOcean)
 				{
-					return $"An okay attempt. The package will land {dstString} from the city, and will have to be fished out of the water.";
+					return $"还可以！包裹将降落在距离城市{dstString}的位置，需要从水中捞起。";
 				}
 				else
 				{
-					return $"An okay attempt. The package will land {dstString} from the city (and will have to be transported from {landedInCountryName} to {targetCountryName}).";
+					return $"还可以！包裹将降落在距离城市{dstString}的位置（需要从{landedInCountryName}运送到{targetCountryName}）。";
 				}
 			}
 			else
 			{
 				if (result.landedInCorrectCountry)
 				{
-					return $"Oh no! The package will land {dstString} away from the city. On the bright side, it's in the right country at least!";
+					return $"糟糕！包裹将降落在距离城市{dstString}的位置。不过好在它至少在正确的国家里！";
 				}
 				else if (result.landedInOcean)
 				{
-					return $"Oh no! The package will land in the water, {dstString} away from the city.";
+					return $"糟糕！包裹将降落在水中，距离城市{dstString}的位置。";
 				}
 				else
 				{
-					return $"Oh no! The package will land {dstString} away from the city, and in {landedInCountryName} instead of {targetCountryName}.";
+					return $"糟糕！包裹将降落在距离城市{dstString}的位置，而且是在{landedInCountryName}而不是{targetCountryName}！";
 				}
 			}
 
 			string DistanceString(float dstKm)
 			{
 				int dstRounded = Mathf.CeilToInt(dstKm);
-				string s = dstRounded + " kilometre";
-				if (dstRounded != 1)
-				{
-					s += "s";
-				}
+				string s = dstRounded + " 公里";
 				return s;
 			}
 		}

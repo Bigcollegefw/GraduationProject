@@ -70,7 +70,8 @@ namespace GeoGame.Quest
 			{
 				countryName = location.country.abbreviation;
 			}
-			string cityName = location.GetCityDisplayName();
+			// 获取本地化的城市名称
+			string cityName = Localization.CityNameLocalizer.GetLocalizedCityName(location.city);
 
 			if (animate)
 			{

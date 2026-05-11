@@ -22,7 +22,7 @@ public class MainMenu : Menu
 
 	void Start()
 	{
-		version.text = $"Version {Application.version}";
+	//	version.text = $"Version {Application.version}";
 
 		playButton.onClick.AddListener(PlayGame);
 		quitButton.onClick.AddListener(Quit);

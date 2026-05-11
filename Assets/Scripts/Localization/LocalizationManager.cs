@@ -10,6 +10,7 @@ namespace GeoGame.Localization
 
 		public Language[] languages;
 		public Language defaultLanguage;
+		public static Language CurrentLanguage;
 		Language activeLanguage;
 
 		Dictionary<Language, Dictionary<string, string>> languageLookup;

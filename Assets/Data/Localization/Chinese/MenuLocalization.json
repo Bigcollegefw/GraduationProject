@@ -1,0 +1,180 @@
+{
+    "entries": [
+        {
+            "id": "mainMenu.subtitle",
+            "text": "（建设中）"
+        },
+        {
+            "id": "mainMenu.playButton",
+            "text": "开始游戏"
+        },
+        {
+            "id": "mainMenu.manualButton",
+            "text": "游戏手册"
+        },
+        {
+            "id": "mainMenu.settingsButton",
+            "text": "设置"
+        },
+        {
+            "id": "mainMenu.creditsButton",
+            "text": "制作人员"
+        },
+        {
+            "id": "mainMenu.quitButton",
+            "text": "退出游戏"
+        },
+        {
+            "id": "subMenu.closeButton",
+            "text": "关闭"
+        },
+        {
+            "id": "settingsMenu.graphicsTab",
+            "text": "图形"
+        },
+        {
+            "id": "settingsMenu.audioAndLanguageTab",
+            "text": "音频 / 语言"
+        },
+        {
+            "id": "settingsMenu.controlsTab",
+            "text": "控制"
+        },
+        {
+            "id": "settingsMenu.graphics.aspectRatio",
+            "text": "宽高比"
+        },
+        {
+            "id": "settingsMenu.graphics.resolution",
+            "text": "分辨率"
+        },
+        {
+            "id": "settingsMenu.graphics.fullScreen",
+            "text": "全屏"
+        },
+        {
+            "id": "settingsMenu.graphics.vSync",
+            "text": "垂直同步"
+        },
+        {
+            "id": "settingsMenu.graphics.terrainQuality",
+            "text": "地形质量"
+        },
+        {
+            "id": "settingsMenu.graphics.shadowQuality",
+            "text": "阴影质量"
+        },
+        {
+            "id": "settingsMenu.audioAndLanguage.language",
+            "text": "语言"
+        },
+        {
+            "id": "settingsMenu.audioAndLanguage.translationNote",
+            "text": "请注意，这些翻译是社区协作的成果，仍在持续改进中。"
+        },
+        {
+            "id": "settingsMenu.audioAndLanguage.masterVolume",
+            "text": "主音量"
+        },
+        {
+            "id": "settingsMenu.audioAndLanguage.musicVolume",
+            "text": "音乐音量"
+        },
+        {
+            "id": "settingsMenu.audioAndLanguage.sfxVolume",
+            "text": "音效音量"
+        },
+        {
+            "id": "settingsMenu.controls.resetButton",
+            "text": "重置"
+        },
+        {
+            "id": "settingsMenu.controls.playerControls",
+            "text": "玩家控制"
+        },
+        {
+            "id": "settingsMenu.controls.turn",
+            "text": "转向"
+        },
+        {
+            "id": "settingsMenu.controls.elevation",
+            "text": "高度"
+        },
+        {
+            "id": "settingsMenu.controls.speed",
+            "text": "速度"
+        },
+        {
+            "id": "settingsMenu.controls.boost",
+            "text": "加速"
+        },
+        {
+            "id": "settingsMenu.controls.dropPackage",
+            "text": "投放包裹"
+        },
+        {
+            "id": "settingsMenu.controls.cameraControls",
+            "text": "摄像机控制"
+        },
+        {
+            "id": "settingsMenu.controls.forwardView",
+            "text": "前视角"
+        },
+        {
+            "id": "settingsMenu.controls.behindView",
+            "text": "后视角"
+        },
+        {
+            "id": "settingsMenu.controls.topView",
+            "text": "俯视角"
+        },
+        {
+            "id": "settingsMenu.controls.extraControls",
+            "text": "其他控制"
+        },
+        {
+            "id": "settingsMenu.controls.makeDayTime",
+            "text": "切换白天"
+        },
+        {
+            "id": "settingsMenu.controls.makeNightTime",
+            "text": "切换夜晚"
+        },
+        {
+            "id": "settingsMenu.controls.uiControls",
+            "text": "界面控制"
+        },
+        {
+            "id": "settingsMenu.controls.toggleMap",
+            "text": "地图"
+        },
+        {
+            "id": "settingsMenu.controls.togglePause",
+            "text": "暂停"
+        },
+        {
+            "id": "settingsMenu.applyButton",
+            "text": "应用"
+        },
+        {
+            "id": "settingsMenu.exitNote",
+            "text": "提示：未应用就关闭将会撤销您的更改。"
+        },
+        {
+            "id": "pauseMenu.pausedTitle",
+            "text": "已暂停"
+        },
+        {
+            "id": "pauseMenu.resumeButton",
+            "text": "继续"
+        },
+        {
+            "id": "pauseMenu.statsButton",
+            "text": "统计"
+        },
+        {
+            "id": "pauseMenu.quitButton",
+            "text": "退出"
+        }
+    ]
+}

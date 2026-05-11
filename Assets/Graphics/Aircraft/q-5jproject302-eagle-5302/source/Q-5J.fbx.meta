@@ -1,0 +1,228 @@
+fileFormatVersion: 2
+guid: 60a52213e71aa63449aa4fa910f9e918
+ModelImporter:
+  serializedVersion: 21202
+  internalIDToNameTable:
+  - first:
+      74: 1827226128182048838
+    second: Take 001
+  externalObjects:
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: a_4b_inside_c
+    second: {fileID: 2800000, guid: cc1bd65a1ba498f4ab8a6ce56891c4fa, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: a_4b_inside_n_n
+    second: {fileID: 2800000, guid: c7fa5e7f2b4a1144e84f18810c71ed21, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: a_4b_inside_n_s
+    second: {fileID: 2800000, guid: d009d778bf39d06448852835db16a6b9, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: a_4e_early_c
+    second: {fileID: 2800000, guid: 0ad7deeed32d77545b5d25cd610fddaf, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: a_4e_early_n_n
+    second: {fileID: 2800000, guid: c0b00a0caa9a0e041a8bd68762c75782, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: a_4e_early_n_s
+    second: {fileID: 2800000, guid: 4879a3a5bf5087f4bbedb22e86d3b1c4, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: fuze_avu_evt_c
+    second: {fileID: 2800000, guid: 0596233f78802654c8fccf9c2aa6c8c3, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: fuze_avu_evt_n_s
+    second: {fileID: 2800000, guid: bb815b9cb4a7cad429c36a1bcf38d9de, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: headlight_glass_c
+    second: {fileID: 2800000, guid: ba801f5cef1591e49a7afb6787dd5ae2, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: headlight_glass_n_s
+    second: {fileID: 2800000, guid: e6393ad1eec965c4698232985d061ce7, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: mig_23m_c
+    second: {fileID: 2800000, guid: 7e6ccebd3ffcfac4390c5d3f475a0be0, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: mig_23m_inside_c
+    second: {fileID: 2800000, guid: ad6c8a7b0c2e0ac46bd262b860fab2dc, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: mig_23m_inside_n_s
+    second: {fileID: 2800000, guid: 2a861db2879e97f4c96ebf9f1be75062, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: mig_23m_n_s
+    second: {fileID: 2800000, guid: 1818e314832b8b0469f92ce3412c4b11, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: q_5_early_c
+    second: {fileID: 2800000, guid: fa0e2fee659fca34ca8e9f1c63bec81d, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: q_5_early_inside_a
+    second: {fileID: 2800000, guid: 1f30ceaad15d1af4499bd9eb115f50f4, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: q_5_early_inside_n_s
+    second: {fileID: 2800000, guid: b3bd312cf83235c49ad18b6190b38ea1, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: q_5_early_interior_c
+    second: {fileID: 2800000, guid: d8f6ee94853018f4bafbbed310f97098, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: q_5_early_interior_n_s
+    second: {fileID: 2800000, guid: e9c6c8f6f9e5a6849bcd75e45551f395, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: q_5_early_n_s
+    second: {fileID: 2800000, guid: 9769d4a313742e04098f1287f2620b15, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: q_5_early_pylon_bomb2_c
+    second: {fileID: 2800000, guid: 09e71b15639491a4fa2af00a6810dfde, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: q_5_early_pylon_bomb2_n_s
+    second: {fileID: 2800000, guid: 687ad197db044674bb43e588f0dc03ce, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: su_ofab250_n_s
+    second: {fileID: 2800000, guid: 6210cda5ead7c07479387a17bcdb141d, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: su_ofab250_olive_c
+    second: {fileID: 2800000, guid: c87e809a10b0b3049b158ea3fcbc072d, type: 3}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 1
+    motionNodeName: 
+    rigImportErrors: 
+    rigImportWarnings: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
