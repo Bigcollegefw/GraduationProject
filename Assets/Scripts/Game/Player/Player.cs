@@ -26,6 +26,7 @@ public class Player : MonoBehaviour
 	public float speedSmoothing = 0.1f;
 	public float maxBoostTime = 30;
 	public float boostTimeAtStart = 5;
+	public bool infiniteBoost = false;
 
 	[HideInInspector]
 	public float totalTurnAngle;
@@ -57,7 +58,6 @@ public class Player : MonoBehaviour
 	public float currentSpeed;
 	public bool debug_TestInitPos;
 	public bool debug_lockMovement;
-
 	// Private stuff
 
 
@@ -136,7 +136,15 @@ public class Player : MonoBehaviour
 		baseTargetSpeed += (maxSpeed - minSpeed) / accelerateDuration * accelerateDir * Time.deltaTime;
 		baseTargetSpeed = Mathf.Clamp(baseTargetSpeed, minSpeed, maxSpeed);
 
-		this.boosting = boosting && boostTimeRemaining > 0;
+		// 无限加速模式：始终允许加速
+		if (infiniteBoost)
+		{
+			this.boosting = boosting;
+		}
+		else
+		{
+			this.boosting = boosting && boostTimeRemaining > 0;
+		}
 	}
 
 
@@ -212,6 +220,13 @@ public class Player : MonoBehaviour
 
 	void UpdateBoostTimer()
 	{
+		// 无限加速模式：不消耗燃料
+		if (infiniteBoost)
+		{
+			boostTimeRemaining = maxBoostTime; // 保持满格
+			return;
+		}
+
 		// Decrease boost timer when boosting
 		if (boosting)
 		{

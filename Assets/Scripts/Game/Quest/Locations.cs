@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using GeoGame.Localization;
 
 [CreateAssetMenu(menuName = "Quest/Locations")]
 public class Locations : ScriptableObject
@@ -188,11 +189,12 @@ public struct Location
 
 	public string GetCityDisplayName()
 	{
-		string cityName = city.name;
+		// 获取本地化的城市名称
+		string cityName = GeoGame.Localization.CityNameLocalizer.GetLocalizedCityName(city);
 		// Add state to american cities
 		if (city.inAmericanState)
 		{
-			if (cityName == "Washington, D.C.")
+			if (cityName == "华盛顿, D.C.")
 			{
 				return cityName;
 			}

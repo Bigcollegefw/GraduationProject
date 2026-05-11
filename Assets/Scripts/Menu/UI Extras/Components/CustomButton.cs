@@ -35,7 +35,7 @@ public class CustomButton : Button
 		base.OnPointerEnter(eventData);
 		if (changeTextOnMouseOver)
 		{
-			SetLabel($"<   {localizer.currentValue}   >");
+			SetLabel($"    {localizer.currentValue}    ");
 		}
 		onPointerEnter?.Invoke();
 	}

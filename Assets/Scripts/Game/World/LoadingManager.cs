@@ -1,4 +1,6 @@
-using System.Collections;
+
+
+
 using System.Collections.Generic;
 using UnityEngine;
 using TerrainGeneration;
@@ -23,6 +25,7 @@ public class LoadingManager : MonoBehaviour
 	public LodMeshLoader terrainLoader;
 	public MeshLoader oceanLoader;
 	public MeshLoader countryOutlineLoader;
+	public CountryNameDisplay countryNameDisplay;
 
 	public GameObject[] deactivateWhileLoading;
 
@@ -44,6 +47,7 @@ public class LoadingManager : MonoBehaviour
 		AddTask(() => terrainLoader.Load(), "Loading Terrain Mesh");
 		AddTask(() => oceanLoader.Load(), "Loading Ocean Mesh");
 		AddTask(() => countryOutlineLoader.Load(), "Loading Country Outlines");
+		AddTask(() => countryNameDisplay?.Init(), "Initializing Country Name Display");
 
 		void AddTask(System.Action task, string name)
 		{
