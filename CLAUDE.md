@@ -1,158 +1,145 @@
-# CLAUDE.md - Geographical Adventures (毕业设计项目)
+# CLAUDE.md
 
-## 项目概述
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-这是一个基于 Unity3D 的虚拟地理环境教学游戏项目，作为毕业论文设计存在。项目使用真实的地理数据（GeoJSON矢量数据、DEM高程数据）构建一个可探索的3D地球环境，旨在提供沉浸式的地理学习体验。
+## Project Overview
 
-**核心技术栈：**
-- Unity 2020.3+ (游戏引擎)
-- GeoJSON.Net (地理矢量数据解析)
-- C# (.NET)
-- TextMeshPro (UI文本)
-- 真实地理数据：国家边界、城市位置、DEM高程数据
+This is a Unity3D-based virtual geography teaching game (毕业设计 project). It builds an explorable 3D Earth using real-world geographic data (GeoJSON vector data, DEM elevation data). The player flies a plane around a spherical Earth, picking up and delivering packages to cities.
 
----
+**Core tech stack:** Unity 2020.3+ LTS, C# (.NET 4.x), Unity Input System, TextMeshPro, GeoJSON.Net, compute shaders.
 
-## 项目架构
-
-```
-Assets/
-├── Scripts/
-│   ├── Game/                      # 游戏核心逻辑
-│   │   ├── Navigation/           # 导航系统（GlobeController 地球控制器）
-│   │   ├── Player/               # 玩家控制（Plane 飞机）
-│   │   ├── Quest/                # 任务系统（QuestSystem 任务创建与追踪）
-│   │   ├── World/                # 世界加载（CountryLoader 国家数据加载）
-│   │   └── UI/                   # 游戏内UI
-│   ├── Generation/               # 地形生成（TerrainGenerator）
-│   │   └── Terrain/             # 地形处理（HeightMapProcessor）
-│   ├── Menu/                     # 菜单系统
-│   ├── Localization/             # 国际化系统（支持中文）
-│   └── Types/                    # 数据类型定义
-├── Data/
-│   └── Localization/             # 本地化资源（Chinese/ 中文翻译）
-├── Graphics/
-│   └── UI/Fonts/                # UI字体（阿里普惠体）
-└── Plugins/3rd Party/           # 第三方插件
-    └── GeoJSON.Net/             # GeoJSON解析库
-```
+**Academic context:** This is a graduation thesis project. All modifications should remain explainable for thesis defense. Data source attribution must be preserved.
 
 ---
 
-## 关键系统说明
+## Development Commands
 
-### 1. 地理数据系统
-- **CountryLoader** - 加载GeoJSON格式的国家边界数据
-- **CityReader** - 读取城市位置信息
-- **TerrainGenerator** - 使用DEM数据生成地形高度
+This is a standard Unity project. There is no custom CLI build script or automated test suite.
 
-### 2. 任务系统 (QuestSystem)
-- 基于城市的包裹递送任务
-- 使用Locations.cs定义可访问的城市坐标
-
-### 3. 导航与飞行系统
-- **GlobeController** - 地球旋转与视角控制
-- **Player** - 玩家飞机控制（速度、高度管理）
-- **Speedometer** - 速度显示
-
-### 4. 国际化
-- **LocalizationManager** - 支持英文、中文等多语言
-- **CityNameLocalizer** - 城市名称本地化
+- **Open project:** Launch Unity Hub → Open → select repository root.
+- **Play in editor:** Open `Assets/Scenes/` scene files and press Play.
+- **Build:** Unity Editor → `File > Build Settings > Build`.
+- **Command-line build (if needed):**
+  ```bash
+  "<UnityEditorPath>/Unity.exe" -quit -batchmode -projectPath "I:/毕业项目/GraduationProject" -executeMethod BuildScript.Build
+  ```
+- **Pre-build sanity check:** Select the `BuildReadyTest` GameObject in the scene and click its Inspector button. It asserts that debug flags (`player.debug_lockMovement`, `questSystem.cycleThroughStartSettings`, etc.) are reset for release.
 
 ---
 
-## 开发注意事项
+## High-Level Architecture
 
-### Unity开发环境
-- 使用 Unity 2020.3 LTS 或更高版本
-- 安装 TextMeshPro 插件
-- 项目使用 .NET 4.x
+### 1. Game State Machine & Input Gating
 
-### 代码规范
-- 命名使用 PascalCase（公共成员）和 camelCase（私有成员）
-- UI相关脚本放在 `Menu/` 或 `Game/UI/` 目录下
-- 游戏逻辑与UI分离
+`GameController` manages a **stack-based state machine** (`GameState`: InMainMenu, Playing, ViewingMap, Paused, GameOver).
 
-### 数据文件
-- GeoJSON 地理数据文件位于项目预设位置
-- 中文本地化文件放在 `Assets/Data/Localization/Chinese/`
+- **State transitions:** `SetState()` pushes onto the stack; `ReturnToPreviousState()` pops. Pause pushes `Paused` and sets `Time.timeScale = 0`; unpausing pops back.
+- **Input gating:** `PlayerInputHandler` is the sole input router. All gameplay input (movement, camera, package drop) is guarded behind `GameController.IsState(GameState.Playing)`. UI input (pause, map toggle) is allowed in a broader set of states.
+- **UIManager** toggles between `Playing` and `ViewingMap`, and delegates pause to `PauseMenu`.
 
----
+When adding new gameplay features, always gate them behind the appropriate `GameState` check; do not bypass `PlayerInputHandler`.
 
-## 地理数据来源（权威开源数据）
+### 2. Spherical World Coordinate System
 
-本项目使用的地理数据均来源于国际权威开源数据库，具有高可信度和学术认可度：
+All gameplay occurs on a sphere with radius `TerrainHeightSettings.worldRadius`.
 
-### 1. 国家边界矢量数据
-- **来源**：Natural Earth Data（美国国家地理空间情报局NGA支持）
-- **网址**：https://www.naturalearthdata.com/
-- **许可**：Public Domain（可自由使用于学术研究）
-- **文件位置**：`Assets/Data/Countries/Source/Countries (low res).txt`
+- **Central authority:** `GeoMaths` provides the canonical conversions:
+  - `CoordinateToPoint(coord, radius)` — lat/lon (radians) → 3D point.
+  - `PointToCoordinate(pointOnUnitSphere)` — 3D point → lat/lon.
+  - `DistanceBetweenPointsOnUnitSphere(a, b)` — great-circle distance.
+- **Player movement:** `Player` orients itself to the sphere surface (gravity points to center). Elevation is an offset from `worldRadius`. Forward movement follows the tangent plane.
+- **Terrain & lookups:** `WorldLookup` uses a GPU compute shader to asynchronously query terrain height and country index at any `Coordinate`. It uses `AsyncGPUReadback` when supported; otherwise falls back to synchronous buffer read.
 
-### 2. 城市位置数据
-- **来源**：GeoNames 地理数据库 + Natural Earth
-- **网址**：https://www.geonames.org/
-- **说明**：包含城市坐标、人口等属性信息
-- **文件位置**：`Assets/Data/Countries/Source/City Data.txt`
+When adding new world-positioned objects, use `GeoMaths.CoordinateToPoint` and normalize vectors against `worldRadius`.
 
-### 3. 首都属性数据
-- **来源**：GitHub mledoze/countries
-- **网址**：https://github.com/mledoze/countries
-- **文件位置**：`Assets/Data/Countries/Capitals.json`
+### 3. Terrain Generation Pipeline
 
-### 4. 湖泊数据
-- **来源**：Natural Earth 1:10m Lakes
-- **文件位置**：`Assets/Data/Countries/Source/ne_10m_lakes.txt`
+Terrain generation is an **editor-time offline process**. Runtime loads pre-baked meshes.
 
-### 5. 海岸线数据
-- **来源**：Natural Earth 1:50m Coastline
-- **文件位置**：`Assets/Data/Countries/Source/ne_50m_coastline.txt`
+**Pipeline flow (TerrainGenerator):**
+1. `StartGenerating()` → reads `CountryData` (GeoJSON polygons).
+2. `TerrainHeightProcessor.ProcessHeightMap()` → produces a `RenderTexture` from DEM data.
+3. Compute shader `vertexCompute` finds icosphere points inside each polygon.
+4. `PolygonProcessor.ProcessPolygon()` reprojects the polygon to reduce distortion for triangulation.
+5. `Triangulator.Triangulate()` generates indices.
+6. Compute shader `meshNormalsCompute` calculates per-vertex normals from the heightmap.
+7. Meshes are combined per country (`MeshCombineMode`: OneMeshPerPolygon / OneMeshPerCountry / MultipleMeshesPerCountry).
+8. `Save()` serializes meshes to binary + outline paths to JSON.
 
-### 6. 城市灯光纹理
-- **来源**：NASA Earth Observatory
-- **网址**：https://earthobservatory.nasa.gov/features/NightLights
-- **文件位置**：`Assets/Data/City Lights/Light map.png`
+**Runtime:** `MeshLoader.Load()` reads the pre-baked binary/TextAsset. The game scene does **not** run the full generator.
 
-### 7. 地形高程/纹理
-- **来源**：NASA Visible Earth
-- **网址**：https://visibleearth.nasa.gov/images/73934/topography
-- **文件位置**：`Assets/Data/Height/Topo Custom3 16x8.png`
+When modifying terrain logic, distinguish between editor-generation code (`TerrainGenerator`, `Generator`) and runtime code (`MeshLoader`, `WorldLookup`).
 
-### 数据来源权威性说明
-| 数据类型 | 权威来源 | 许可类型 |
-|---------|---------|---------|
-| 国家边界 | Natural Earth (NGA支持) | Public Domain |
-| 地形高程纹理 | NASA | Public Domain |
-| 城市位置 | GeoNames + Natural Earth | CC BY/Public Domain |
-| 城市灯光 | NASA Earth Observatory | Public Domain |
-| 湖泊/海岸线 | Natural Earth | Public Domain |
+### 4. Quest Lifecycle & Scoring
 
----
+**Active quest flow (QuestSystem):**
+1. `QuestCreator.CreateQuest()` picks weighted random `Location`s, avoiding the last 5 quests.
+2. `QuestSystem.SetNewActiveQuest()` spawns a `HotAirBalloon` at the pickup city.
+3. Player flies to balloon → `OnPickup()` updates UI and shows localized destination message.
+4. Player presses drop (`PlayerInputHandler` → `TryDropPackage()`).
+5. `Player.DropPackage()` instantiates a `Package` with physics.
+6. `HandleDelivery()` coroutine waits for:
+   - `Package` to land and query terrain info asynchronously via `WorldLookup`.
+   - Target city terrain height lookup to complete.
+7. `DeliveryResult` is calculated (distance, ocean landing, correct country).
+8. `CreateResultMessage()` produces localized feedback strings.
+9. Score is accumulated; boost time is added to `Player`.
 
-## 常见操作
+**Timed mode:** Default 15-minute timer. When time expires, `GameOver()` triggers the stats screen. Player can "Continue in Endless Mode" which sets `inEndlessMode = true`.
 
-### 构建项目
-```
-Unity Editor: File > Build Settings > Build
-```
+When editing quest logic, note that `HandleDelivery` is a coroutine with async GPU dependencies. Do not introduce blocking waits.
 
-### 运行游戏
-```
-在Unity Editor中点击Play按钮
-```
+### 5. Input System Architecture
 
-### 修改地图数据
-- 国家边界：使用GeoJSON格式
-- 城市数据：在 Quest/Locations.cs 中定义城市坐标
-- 地形高度：使用DEM数据
+- **Source of truth:** Unity Input System with a generated `PlayerAction` C# class (from an Input Action asset).
+- **RebindManager:** Instantiates `activePlayerActions`, loads saved overrides from `PlayerPrefs`, and persists new bindings. It supports interactive rebinding via `RebindUI`.
+- **Routing:** `PlayerInputHandler` reads from `RebindManager.Instance.activePlayerActions` and dispatches to `Player`, `GameCamera`, `QuestSystem`, `UIManager`, and `SolarSystemManager`.
+
+When adding new input actions, regenerate the `PlayerAction` class (or manually extend it), then wire it in `PlayerInputHandler`.
+
+### 6. Localization System
+
+- **Storage:** Per-language JSON files under `Assets/Data/Localization/<Language>/` (e.g., `MenuLocalization.json`, `CountryLocalization.json`).
+- **Runtime:** `LocalizationManager` loads language packs. `StringLocalizer` binds UI text elements to keys.
+- **Editor tool:** `LocalizationUpdater` provides CRUD operations that apply atomically across **all** language files simultaneously (add, rename, remove entries). This ensures keys stay in sync.
+- **Cities:** `CityNameLocalizer` handles city-specific names separately from the general localization system.
+
+When adding new UI text, add the key to **all** language JSONs, or use `LocalizationUpdater` in the editor.
 
 ---
 
-## 论文相关说明
+## Code Organization Conventions
 
-这是**毕业论文设计**项目，重点展示：
-1. Unity3D在虚拟地理环境构建中的应用
-2. 真实地理数据（GeoJSON、DEM）的处理与渲染
-3. 沉浸式地理教学体验的设计
+- **PascalCase** for public members, **camelCase** for private.
+- **Scripts/Game/** — runtime gameplay logic.
+- **Scripts/Generation/** — editor-time generators and preprocessing.
+- **Scripts/Menu/** — UI menus and settings.
+- **Scripts/Localization/** — language loading and editor updater.
+- **Scripts/Types/** — plain data structs (`Coordinate`, `Country`, `City`, `Shape`).
 
-所有修改应当注意保持代码可解释性，以便论文答辩时说明实现原理。
+---
+
+## Data Sources & Attribution
+
+This project uses real-world geographic data. Maintaining attribution is required for academic integrity.
+
+| Data Type | Source | License | File Location |
+|-----------|--------|---------|---------------|
+| Country boundaries | Natural Earth Data (NGA-supported) | Public Domain | `Assets/Data/Countries/Source/Countries (low res).txt` |
+| City locations | GeoNames + Natural Earth | CC BY / Public Domain | `Assets/Data/Countries/Source/City Data.txt` |
+| Capitals | mledoze/countries (GitHub) | — | `Assets/Data/Countries/Capitals.json` |
+| Lakes | Natural Earth 1:10m | Public Domain | `Assets/Data/Countries/Source/ne_10m_lakes.txt` |
+| Coastlines | Natural Earth 1:50m | Public Domain | `Assets/Data/Countries/Source/ne_50m_coastline.txt` |
+| City lights | NASA Earth Observatory | Public Domain | `Assets/Data/City Lights/Light map.png` |
+| Terrain height/texture | NASA Visible Earth | Public Domain | `Assets/Data/Height/Topo Custom3 16x8.png` |
+
+---
+
+## Key Files for Common Tasks
+
+- **Add/modify cities or quest locations:** `Assets/Scripts/Game/Quest/Locations.cs` (curated location list with weights).
+- **Change spherical world size or height multiplier:** `TerrainHeightSettings` ScriptableObject / `Assets/Scripts/Generation/Terrain/Settings/TerrainHeightSettings.cs`.
+- **Modify input bindings:** Unity Input Action asset (generates `PlayerAction.cs`).
+- **Add a new language:** Create folder under `Assets/Data/Localization/` and add the language to `LocalizationManager`.
+- **Modify delivery result messages / scoring:** `QuestSystem.CreateResultMessage()` and `CalculateScore()`.
+- **Regenerate terrain meshes:** Run `TerrainGenerator` in the editor scene, then click Save.
